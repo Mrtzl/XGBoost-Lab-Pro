@@ -25,7 +25,7 @@ Android cihazlarda makine öğrenmesi modellerini doğrudan telefon üzerinde e�
 ## Derleme
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/Mrtzl/XGBoost-Lab-Pro.git
 cd xgboost-lab-pro
 ./gradlew assembleDebug
 ```
