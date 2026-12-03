@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Açık kaynak lisansları · XGBoost Lab Pro</title>
+<style>
+:root{color-scheme:light dark}body{font:15px/1.55 system-ui,sans-serif;max-width:980px;margin:0 auto;padding:22px}
+h1{font-size:1.65rem}p{max-width:78ch}table{width:100%;border-collapse:collapse;margin:18px 0}th,td{text-align:left;padding:10px;border-bottom:1px solid #8886;vertical-align:top}th{font-size:.9rem}a{color:inherit}
+.note{padding:12px;border:1px solid #8888;border-radius:10px}code{overflow-wrap:anywhere}
+</style></head><body>
+<h1>Açık kaynak lisansları</h1>
+<p>Not: Geçişli Python paketlerinin sürümleri Gradle çözümlemesinde sabitlenmediğinden bu metinler upstream lisans örnekleridir; dağıtılacak APK içindeki gerçek sürümlere göre son kez doğrulanmalıdır.</p><p>XGBoost Lab Pro, kendi MIT lisansına ek olarak aşağıdaki üçüncü taraf bileşenleri kullanır. Her bileşen kendi lisansına tabidir. Tam bildirim ve kapsam notları için <a href="THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a> dosyasına bakın.</p>
+<table><thead><tr><th>Tür</th><th>Bileşen</th><th>Lisans</th><th>Metin</th></tr></thead><tbody>
+<tr><td>Project</td><td>XGBoost Lab Pro</td><td>MIT</td><td><a href="LICENSE">Lisans metni</a></td></tr>
+<tr><td>Native engine</td><td>XGBoost 2.1.4 (bundled libxgboost.so)</td><td>Apache-2.0</td><td><a href="XGBOOST_LICENSE.txt">Lisans metni</a></td></tr>
+<tr><td>Python package</td><td>NumPy 1.26.2</td><td>BSD-3-Clause and bundled component notices</td><td><a href="NUMPY_LICENSE.txt">Lisans metni</a></td></tr>
+<tr><td>Python package</td><td>Optuna 4.1.0</td><td>MIT; includes SciPy and fdlibm code notices</td><td><a href="OPTUNA_LICENSE.txt">MIT</a> / <a href="OPTUNA_THIRD_PARTY_LICENSE.txt">SciPy + fdlibm</a></td></tr>
+<tr><td>Python runtime / SDK</td><td>Chaquopy 17.2.0</td><td>MIT</td><td><a href="CHAQUOPY_LICENSE.txt">Lisans metni</a></td></tr>
+<tr><td>Python runtime</td><td>CPython 3.12 (Chaquopy target)</td><td>PSF License Version 2; see runtime audit note</td><td><a href="CPYTHON_PSF_LICENSE.txt">Lisans metni</a></td></tr>
+<tr><td>Optuna dependency</td><td>SQLAlchemy</td><td>MIT</td><td><a href="SQLALCHEMY_LICENSE.txt">Lisans metni</a></td></tr>
+<tr><td>Optuna dependency</td><td>Alembic</td><td>MIT</td><td><a href="ALEMBIC_LICENSE.txt">Lisans metni</a></td></tr>
+<tr><td>Optuna dependency</td><td>Mako</td><td>MIT</td><td><a href="MAKO_LICENSE.txt">Lisans metni</a></td></tr>
+<tr><td>Optuna dependency</td><td>MarkupSafe</td><td>BSD-3-Clause</td><td><a href="MARKUPSAFE_LICENSE.txt">Lisans metni</a></td></tr>
+<tr><td>Optuna dependency</td><td>colorlog</td><td>MIT</td><td><a href="COLORLOG_LICENSE.txt">Lisans metni</a></td></tr>
+<tr><td>Optuna dependency</td><td>packaging</td><td>Apache-2.0 OR BSD-2-Clause</td><td><a href="PACKAGING_LICENSE_APACHE.txt">Apache-2.0</a> / <a href="PACKAGING_LICENSE_BSD.txt">BSD-2-Clause</a></td></tr>
+<tr><td>Optuna dependency</td><td>tqdm</td><td>MPL-2.0 and MIT (file-specific)</td><td><a href="TQDM_LICENSE.txt">Lisans metni</a></td></tr>
+<tr><td>Optuna dependency</td><td>typing_extensions</td><td>PSF-2.0</td><td><a href="TYPING_EXTENSIONS_LICENSE.txt">Lisans metni</a></td></tr>
+<tr><td>Optuna dependency (ARM64 marker)</td><td>greenlet</td><td>MIT-style; Stackless-derived files retain PSF terms</td><td><a href="GREENLET_LICENSE.txt">MIT/Stackless bildirimi</a> · <a href="GREENLET_PSF_LICENSE.txt">PSF metni</a></td></tr>
+<tr><td>Build tooling</td><td>Gradle wrapper 8.7 / Android Gradle Plugin 8.5.2</td><td>Apache-2.0 (build-time only)</td><td><a href="APACHE_2.0_LICENSE.txt">Lisans metni</a></td></tr>
+</tbody></table>
+<div class="note"><strong>Önemli:</strong> Optuna'nın bazı bağımlılık sürümleri Gradle/PyPI çözümlemesi sırasında sabitlenmiyor. Bu nedenle yukarıdaki bağımlılık listesi, kaynak yapılandırmasından ve Optuna 4.1.0'ın bağımlılık ailesinden çıkarılmış bir envanterdir; nihai APK'nın kesin SBOM'u değildir. Yayın öncesi APK'daki <code>.dist-info/METADATA</code> ve <code>.dist-info/licenses</code> dosyalarıyla sürümler ve lisanslar doğrulanmalıdır. Chaquopy'nin CPython ve yerel runtime bileşenleri için de kullanılan tam 17.2.0 artifact'ının runtime notices dosyaları ayrıca karşılaştırılmalıdır.</div>
+<p><a href="LICENSE_TEXT_SOURCES.md">Lisans metinlerinin kaynak sürümleri</a></p><p><a href="../ui/index.html">← Uygulamaya dön</a></p>
+</body></html>

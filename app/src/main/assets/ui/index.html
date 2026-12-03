@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light">
+    <title>XGBoost Lab Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-text">
+            <strong>XGBoost Lab</strong>
+            <small>Pro · çevrimdışı makine öğrenmesi</small>
+        </span>
+    </div>
+    <div class="status" id="engineStatus" title="Motor durumu">
+        <span class="dot"></span><span id="engineStatusText">hazırlanıyor</span>
+    </div>
+</header>
+
+<nav class="tabs" aria-label="Bölümler">
+    <button class="tab active" data-tab="data">Veri</button>
+    <button class="tab" data-tab="train">Eğit</button>
+    <button class="tab" data-tab="runs">Deneyler</button>
+    <button class="tab" data-tab="predict">Tahmin</button>
+    <button class="tab" data-tab="system">Sistem</button>
+</nav>
+
+<main>
+    <section class="panel active" id="panel-data">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow">01 · Veri</p>
+                <h1>Verinizi içeri alın</h1>
+                <p class="lede">CSV dosyanız cihazda kalır. Başlık satırı ilk satırdır; hedef kolonu siz seçersiniz.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-head">
+                <h2>Veri kaynağı</h2>
+                <span class="hint">UTF-8 · virgül veya noktalı virgül</span>
+            </div>
+            <div class="row wrap">
+                <button class="btn primary" id="pickCsv">CSV seç</button>
+                <button class="btn ghost" id="importModel">Model içe aktar (.xgblab)</button>
+            </div>
+            <div class="file-line" id="fileLine">Henüz dosya seçilmedi.</div>
+        </div>
+
+        <div class="card hidden" id="dataCard">
+            <div class="card-head">
+                <h2>Veri özeti</h2>
+                <span class="badge" id="dataBadge">—</span>
+            </div>
+            <div class="chips" id="dataChips"></div>
+
+            <div class="grid two">
+                <label class="field">
+                    <span>Hedef kolon</span>
+                    <select id="targetSelect"></select>
+                </label>
+                <label class="field">
+                    <span>Görev</span>
+                    <select id="taskSelect">
+                        <option value="auto">Otomatik algıla</option>
+                        <option value="regression">Regresyon</option>
+                        <option value="classification">Sınıflandırma</option>
+                    </select>
+                </label>
+            </div>
+
+            <details class="advanced">
+                <summary>Gelişmiş veri ayarları</summary>
+                <div class="grid four">
+                    <label class="field"><span>Test %</span><input type="number" id="testSize" value="20" min="5" max="40" step="1"></label>
+                    <label class="field"><span>Doğrulama %</span><input type="number" id="valSize" value="15" min="5" max="40" step="1"></label>
+                    <label class="field"><span>Maks. satır</span><input type="number" id="maxRows" value="50000" min="100" step="100"></label>
+                    <label class="field"><span>Maks. özellik</span><input type="number" id="maxFeatures" value="300" min="5" step="5"></label>
+                    <label class="field"><span>Maks. kategori</span><input type="number" id="maxCategories" value="20" min="2" step="1"></label>
+                    <label class="field"><span>Rastgelelik</span><input type="number" id="seed" value="42" step="1"></label>
+                </div>
+            </details>
+
+            <div class="table-wrap">
+                <table class="preview" id="previewTable"></table>
+            </div>
+            <div class="row end">
+                <button class="btn primary" id="goTrain">Eğitime geç</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel" id="panel-train">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow">02 · Eğit</p>
+                <h1>Modeli eğitin</h1>
+                <p class="lede">Gerçek XGBoost, cihazın ARM64 işlemcisinde çalışır. Optuna açıksa hiperparametreler otomatik aranır.</p>
+            </div>
+        </div>
+
+        <div class="empty card" id="trainEmpty">
+            <p>Önce bir CSV dosyası yükleyin.</p>
+            <button class="btn ghost" data-goto="data">Veri bölümüne git</button>
+        </div>
+
+        <div id="trainBody" class="hidden">
+            <div class="card">
+                <div class="card-head">
+                    <h2>Eğitim ayarları</h2>
+                    <span class="badge" id="trainDataBadge">—</span>
+                </div>
+                <div class="grid two">
+                    <label class="field"><span>Deney adı</span><input type="text" id="runName" placeholder="Örn. fiyat modeli v1" maxlength="80"></label>
+                    <label class="field"><span>Not</span><input type="text" id="runNotes" placeholder="İsteğe bağlı" maxlength="200"></label>
+                </div>
+                <div class="grid three">
+                    <label class="field"><span>Tur sayısı</span><input type="number" id="rounds" value="300" min="10" max="2000" step="10"></label>
+                    <label class="field"><span>Erken durdurma</span><input type="number" id="earlyStop" value="40" min="0" max="500" step="5"></label>
+                    <label class="field"><span>İş parçacığı</span><input type="number" id="threads" value="2" min="1" max="4" step="1"></label>
+                </div>
+
+                <div class="toggle-row">
+                    <label class="switch">
+                        <input type="checkbox" id="optimize">
+                        <span class="slider"></span>
+                    </label>
+                    <div>
+                        <strong>Optuna ile hiperparametre araması</strong>
+                        <small>Doğrulama hatasını en aza indiren ayarı arar. Süre uzar.</small>
+                    </div>
+                </div>
+                <div class="grid two hidden" id="optunaFields">
+                    <label class="field"><span>Deneme sayısı</span><input type="number" id="trials" value="20" min="1" max="200" step="1"></label>
+                    <label class="field"><span>Zaman aşımı (sn)</span><input type="number" id="timeout" value="0" min="0" step="10" placeholder="0 = sınırsız"></label>
+                </div>
+
+                <details class="advanced">
+                    <summary>Manuel hiperparametreler</summary>
+                    <div class="grid four">
+                        <label class="field"><span>max_depth</span><input type="number" id="pMaxDepth" value="6" min="1" max="20" step="1"></label>
+                        <label class="field"><span>eta</span><input type="number" id="pEta" value="0.1" min="0.001" max="1" step="0.01"></label>
+                        <label class="field"><span>subsample</span><input type="number" id="pSubsample" value="0.9" min="0.1" max="1" step="0.05"></label>
+                        <label class="field"><span>colsample_bytree</span><input type="number" id="pColsample" value="0.9" min="0.1" max="1" step="0.05"></label>
+                        <label class="field"><span>min_child_weight</span><input type="number" id="pMinChild" value="1" min="0" step="0.5"></label>
+                        <label class="field"><span>gamma</span><input type="number" id="pGamma" value="0" min="0" step="0.1"></label>
+                        <label class="field"><span>reg_alpha</span><input type="number" id="pAlpha" value="0" min="0" step="0.1"></label>
+                        <label class="field"><span>reg_lambda</span><input type="number" id="pLambda" value="1" min="0" step="0.1"></label>
+                    </div>
+                    <p class="hint">Optuna açıkken bu değerler başlangıç noktası olur; arama alanı ayrıca örneklenir.</p>
+                </details>
+
+                <div class="row">
+                    <button class="btn primary large" id="trainBtn">Modeli eğit</button>
+                    <span class="timer" id="trainTimer"></span>
+                </div>
+                <div class="progress hidden" id="trainProgress">
+                    <div class="spinner"></div>
+                    <div>
+                        <strong id="progressTitle">Eğitim sürüyor…</strong>
+                        <small id="progressSub">XGBoost ağaçları cihazda oluşturuluyor.</small>
+                    </div>
+                </div>
+            </div>
+
+            <div id="trainResult" class="hidden">
+                <div class="card">
+                    <div class="card-head">
+                        <h2>Sonuç</h2>
+                        <span class="badge ok" id="resultBadge">test</span>
+                    </div>
+                    <div class="metric-grid" id="metricGrid"></div>
+                    <div class="chips" id="resultChips"></div>
+                    <div class="row wrap">
+                        <button class="btn primary" data-goto="predict" id="resultPredict">Tahmine git</button>
+                        <button class="btn ghost" data-goto="runs">Deneylere git</button>
+                        <button class="btn ghost" id="resultExport">Modeli dışa aktar</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-head"><h2>Öğrenme eğrisi</h2><span class="hint">tur bazında hata</span></div>
+                    <canvas id="historyCanvas" height="220"></canvas>
+                    <div class="legend"><span class="line train"></span> eğitim <span class="line val"></span> doğrulama</div>
+                </div>
+                <div class="card">
+                    <div class="card-head"><h2>Özellik önemi</h2><span class="hint">kazanç (gain)</span></div>
+                    <div id="importanceList" class="bars"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel" id="panel-runs">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow">03 · Deneyler</p>
+                <h1>Kayıtlı modeller</h1>
+                <p class="lede">Her eğitim SQLite'a kaydedilir. Modeller uygulama deposunda kalır, dışa aktarılabilir.</p>
+            </div>
+            <button class="btn ghost" id="refreshRuns">Yenile</button>
+        </div>
+        <div id="runsList" class="runs"></div>
+        <div class="card hidden" id="runDetail">
+            <div class="card-head">
+                <h2 id="runDetailTitle">Deney</h2>
+                <button class="btn ghost small" id="closeRunDetail">Kapat</button>
+            </div>
+            <div id="runDetailBody"></div>
+        </div>
+    </section>
+
+    <section class="panel" id="panel-predict">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow">04 · Tahmin</p>
+                <h1>Yeni gözlem</h1>
+                <p class="lede">Kayıtlı bir model seçin, alanları doldurun. Tahmin tamamen cihazda hesaplanır.</p>
+            </div>
+        </div>
+        <div class="card">
+            <label class="field">
+                <span>Model</span>
+                <select id="predictModelSelect"></select>
+            </label>
+        </div>
+        <div class="empty card" id="predictEmpty">
+            <p>Henüz kayıtlı model yok.</p>
+            <button class="btn ghost" data-goto="train">Model eğit</button>
+        </div>
+        <div id="predictBody" class="hidden">
+            <div class="card">
+                <div class="card-head"><h2>Girdi alanları</h2><span class="badge" id="predictTaskBadge">—</span></div>
+                <div id="predictForm" class="grid two"></div>
+                <div class="row">
+                    <button class="btn primary" id="predictBtn">Tahmin et</button>
+                </div>
+            </div>
+            <div class="card result-card hidden" id="predictResult">
+                <p class="eyebrow">Tahmin</p>
+                <div class="prediction" id="predictionValue">—</div>
+                <p class="hint" id="predictionHint"></p>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel" id="panel-system">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow">05 · Sistem</p>
+                <h1>Motor durumu</h1>
+                <p class="lede">Uygulama internetsiz çalışır. XGBoost ve Optuna APK içinde gömülüdür.</p>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-head"><h2>Bileşenler</h2><span class="badge" id="systemBadge">—</span></div>
+            <div class="kv" id="systemInfo"></div>
+            <div class="row wrap">
+                <button class="btn primary" id="selfTestBtn">Kendi kendini test et</button>
+                <button class="btn ghost" id="openLicensesBtn">Açık kaynak lisansları</button>
+            </div>
+            <div id="selfTestResult" class="checks"></div>
+        </div>
+        <div class="card">
+            <div class="card-head"><h2>Depolama</h2></div>
+            <div class="kv" id="storageInfo"></div>
+            <p class="hint">Modeller uygulamanın özel deposundadır. CSV ve model dosyaları SAF seçici ile alınır; uygulama genel depolama izni istemez.</p>
+        </div>
+        <div class="card">
+            <div class="card-head"><h2>Hakkında</h2></div>
+            <p class="about">XGBoost Lab Pro, telefon üzerinde gerçek gradyan artırmalı ağaç eğitimi yapar. Python 3.12 + Chaquopy köprüsü, ARM64 için derlenmiş XGBoost C API'si ve Optuna kullanır. Verileriniz cihazdan çıkmaz.</p>
+        </div>
+    </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

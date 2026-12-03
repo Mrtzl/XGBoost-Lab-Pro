@@ -1,0 +1,3 @@
+# Android SDK yolunu kendi ortamınıza göre ayarlayın.
+# Bu dosyayı local.properties olarak kopyalayın; local.properties depoya eklenmez.
+sdk.dir=/path/to/Android/Sdk
